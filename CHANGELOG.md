@@ -17,6 +17,15 @@ exact revision and known limitations.
 
 ### Added
 
+- Command lists can copy bytes between two buffers with `cmd_copy_buffer_region`.
+  The copy runs in command order when the list executes, so the draws recorded
+  around it observe the copied bytes. A copy between non-buffer resources, a
+  copy within one buffer, a copy into a guest-backed buffer and a copy whose
+  range leaves a buffer are refused, and a buffer a recording list copies to or
+  from cannot be destroyed until the list is closed. The command is not exposed
+  to guests yet. On an Apple M4, draws from copied buffers give the same pixels
+  on native Metal as on the reference (#2056).
+
 - Exact static imports for the five existing bounded Universal CRT string
   handlers now resolve through `api-ms-win-crt-string-l1-1-0.dll`, and
   `lstrcmpW` also resolves through the obsolete core-string API-set spelling

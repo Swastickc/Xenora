@@ -17,6 +17,18 @@ exact revision and known limitations.
 
 ### Added
 
+- A command list can now set one scissor rectangle with
+  `cmd_set_scissor_rect`, which limits every later draw in that list to the
+  pixels it covers. `left` and `top` are inclusive and `right` and `bottom`
+  are exclusive, as in D3D12, and the target bounds a rectangle that reaches
+  past it. A rectangle with `right < left` or `bottom < top` is refused with
+  `GraphicsError::InvalidScissorRect` and nothing is recorded. The rectangle
+  is replaced by a later one and stays in force for the draws that follow it,
+  including across a render-target bind. A list that sets no rectangle is not
+  clipped, which is a documented deviation from D3D12, where a rectangle is
+  required. On an Apple M4, native Metal writes the same pixel sets as the
+  reference for every case (#2050).
+
 - Exact static imports for the five existing bounded Universal CRT string
   handlers now resolve through `api-ms-win-crt-string-l1-1-0.dll`, and
   `lstrcmpW` also resolves through the obsolete core-string API-set spelling
